@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Fossil Archive</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+</head>
+
+<body>
+    <div>
+        <h1>Odelia's Secret Fossil Archive</h1>
+        <p>Interact with the specimens to uncover their origins.</p>
+    </div>
+
+    <div id="fossil-box">
+        <div><a target="_blank" href="fossil-1.html"><img src="images/fossil_1.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-2.html"><img src="images/fossil_2.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-3.html"><img src="images/fossil_3.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-4.html"><img src="images/fossil_4.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-5.html"><img src="images/fossil_5.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-6.html"><img src="images/fossil_6.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-7.html"><img src="images/fossil_7.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-8.html"><img src="images/fossil_8.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-9.html"><img src="images/fossil_9.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-10.html"><img src="images/fossil_10.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-11.html"><img src="images/fossil_11.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-12.html"><img src="images/fossil_12.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-13.html"><img src="images/fossil_13.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-14.html"><img src="images/fossil_14.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-15.html"><img src="images/fossil_15.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-16.html"><img src="images/fossil_16.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-17.html"><img src="images/fossil_17.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-18.html"><img src="images/fossil_18.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-19.html"><img src="images/fossil_19.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-20.html"><img src="images/fossil_20.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-21.html"><img src="images/fossil_21.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-22.html"><img src="images/fossil_22.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-23.html"><img src="images/fossil_23.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-24.html"><img src="images/fossil_24.png" alt="Fossil"></a></div>
+        <div><a target="_blank" href="fossil-25.html"><img src="images/fossil_25.png" alt="Fossil"></a></div>
+    </div>
+
+    <div id="flashlight-overlay"></div>
+
+    <audio id="bg-music" loop>
+        <source src="images/ambient.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound">
+        <source src="images/click.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn">get in the mood</button>
+
+    <script src="sketch.js"></script>
+
+    <script>
+        // --- קוד הפנס והתזוזה (Parallax) ---
+        const overlay = document.getElementById('flashlight-overlay');
+        const fossilBox = document.getElementById('fossil-box');
+        
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            // מזיז את הפנס
+            overlay.style.background = `radial-gradient(circle 250px at ${x}px ${y}px, rgba(255, 245, 215, 0.3) 0%, rgba(20, 15, 12, 0.7) 40%, rgba(20, 15, 12, 0.95) 100%)`;
+
+            // מזיז את כל קופסת המאובנים בדיליי עדין
+            if (fossilBox) {
+                const xAxis = (window.innerWidth / 2 - x) / 30; 
+                const yAxis = (window.innerHeight / 2 - y) / 30;
+                fossilBox.style.transform = `translate(${xAxis}px, ${yAxis}px)`;
+            }
+        });
+
+        // --- קוד המוזיקה ---
+        const music = document.getElementById('bg-music');
+        const btn = document.getElementById('music-btn');
+
+        btn.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                btn.innerText = 'pause the mood'; 
+            } else {
+                music.pause();
+                btn.innerText = 'get in the mood'; 
+            }
+            
+        });
+        
+      // --- קוד סאונד לחיצה על מאובנים ---
+        const clickSound = document.getElementById('click-sound');
+        
+        // מגדיר את הווליום של הקליק (0.3 אומר 30% עוצמה)
+        // את יכולה לשנות את המספר הזה עד שזה יישמע לך בול!
+        clickSound.volume = 0.5; 
+        
+        const fossilLinks = document.querySelectorAll('#fossil-box a');
+
+        fossilLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                clickSound.currentTime = 0; 
+                clickSound.play(); 
+            });
+    
+        });
+    </script>
+</body>
+</html>

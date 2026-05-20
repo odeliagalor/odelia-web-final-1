@@ -1,0 +1,110 @@
+@font-face {
+    font-family: 'Hadassa'; 
+    src: url('fonts/HadassahRegular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'goth'; 
+    src: url('fonts/MokgechRegular.ttf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'Hadassa';
+    background-color: rgb(42, 38, 36);
+    text-align: center;
+    margin: 0;
+    /* ניקיתי את העכבר עם התמונה לבקשתך */
+    cursor: auto;
+}
+
+h1 {
+    font-family: 'goth';
+    margin: 40px;
+    color: rgb(187, 184, 168);
+}
+
+p {
+    font-family: 'goth';
+    margin: -2%;  
+    font-size: 170%;
+    color: rgb(187, 184, 168);
+}
+
+#fossil-box {
+    background-image: url('images/Artboard 1.png'); 
+    background-size: cover;
+    background-position: center;
+    
+    width: 800px; 
+    height: 800px; 
+    margin: 0 auto; 
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+
+    padding: 150px 40px; 
+    gap: 10px; 
+
+    /* *** השורה החדשה שהוספתי בשביל אפקט התזוזה עם העכבר (Parallax) *** */
+    transition: transform 0.4s ease-out; 
+}
+
+#fossil-box div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+#fossil-box img {
+    max-width: 100%; 
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease, filter 0.3s ease; 
+    /* עכבר לחיץ רגיל ונקי */
+    cursor: pointer;
+}
+
+#fossil-box img:hover {
+    transform: scale(1.5);
+}
+
+#flashlight-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; 
+  z-index: 9999;
+  
+  mix-blend-mode: hard-light; 
+  background: rgba(20, 15, 12, 0.4); 
+}
+
+#music-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: transparent;
+  color: rgb(218, 205, 186); 
+  border: 1px solid rgb(218, 205, 186);
+  padding: 10px 20px;
+  font-family: 'Hadassa', serif; 
+  font-size: 16px;
+  /* עכבר לחיץ רגיל ונקי */
+  cursor: pointer; 
+  z-index: 10000; 
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+#music-btn:hover {
+  background: rgba(218, 205, 186, 0.2); 
+}
